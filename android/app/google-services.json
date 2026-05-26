@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "910713723556",
+    "project_id": "app-clases-fichas",
+    "storage_bucket": "app-clases-fichas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:910713723556:android:8a0a866b55087205b0a431",
+        "android_client_info": {
+          "package_name": "com.example.appclasesfichas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8BPzs4mkly8ROFc4CxQP7WKIeyEnqDRw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
