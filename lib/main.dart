@@ -2,69 +2,53 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
-
 
 // ENTRADA
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const LogopediaApp());
 }
 
 
-// CONSTANTES DE NIVEL
+// NIVELES
 
 enum Nivel { inicio, medio, conversacion }
 
 extension NivelExt on Nivel {
   String get nombre {
     switch (this) {
-      case Nivel.inicio:
-        return 'Inicio';
-      case Nivel.medio:
-        return 'Medio';
-      case Nivel.conversacion:
-        return 'Conversación';
+      case Nivel.inicio: return 'Inicio';
+      case Nivel.medio: return 'Medio';
+      case Nivel.conversacion: return 'Conversación';
     }
   }
-
   String get key {
     switch (this) {
-      case Nivel.inicio:
-        return 'inicio';
-      case Nivel.medio:
-        return 'medio';
-      case Nivel.conversacion:
-        return 'conversacion';
+      case Nivel.inicio: return 'inicio';
+      case Nivel.medio: return 'medio';
+      case Nivel.conversacion: return 'conversacion';
     }
   }
-
   IconData get icono {
     switch (this) {
-      case Nivel.inicio:
-        return Icons.star_outline_rounded;
-      case Nivel.medio:
-        return Icons.auto_graph_rounded;
-      case Nivel.conversacion:
-        return Icons.forum_outlined;
+      case Nivel.inicio: return Icons.star_outline_rounded;
+      case Nivel.medio: return Icons.auto_graph_rounded;
+      case Nivel.conversacion: return Icons.forum_outlined;
     }
   }
-
   Color get color {
     switch (this) {
-      case Nivel.inicio:
-        return const Color(0xFF4CAF82);
-      case Nivel.medio:
-        return const Color(0xFF4A7FD4);
-      case Nivel.conversacion:
-        return const Color(0xFFE07B4F);
+      case Nivel.inicio: return const Color(0xFF4CAF82);
+      case Nivel.medio: return const Color(0xFF4A7FD4);
+      case Nivel.conversacion: return const Color(0xFFE07B4F);
     }
   }
 }
+
 
 // MODELO
 
@@ -95,10 +79,18 @@ class Ficha {
   }
 }
 
-// FICHAS POR DEFECTO
+
+// FICHAS LOGOPEDIA
 
 List<Ficha> get fichasDefault => [
-  Ficha(titulo: 'Vocales', items: ['a', 'e', 'i', 'o', 'u'], nivel: Nivel.inicio),
+
+  // NIVEL INICIO
+
+  Ficha(
+    titulo: 'Vocales',
+    nivel: Nivel.inicio,
+    items: ['a', 'e', 'i', 'o', 'u'],
+  ),
   Ficha(
     titulo: 'Combinaciones de vocales',
     nivel: Nivel.inicio,
@@ -111,25 +103,124 @@ List<Ficha> get fichasDefault => [
     ],
   ),
   Ficha(
-    titulo: 'Monosílabas',
-    nivel: Nivel.medio,
-    items: [
-      'ma', 'me', 'mi', 'mo', 'mu',
-      'pa', 'pe', 'pi', 'po', 'pu',
-      'sa', 'se', 'si', 'so', 'su',
-      'la', 'le', 'li', 'lo', 'lu',
-      'ta', 'te', 'ti', 'to', 'tu',
-      'na', 'ne', 'ni', 'no', 'nu',
-    ],
+    titulo: 'Sílabas con M',
+    nivel: Nivel.inicio,
+    items: ['ma', 'me', 'mi', 'mo', 'mu'],
   ),
   Ficha(
-    titulo: 'Frases simples',
+    titulo: 'Sílabas con P',
+    nivel: Nivel.inicio,
+    items: ['pa', 'pe', 'pi', 'po', 'pu'],
+  ),
+  Ficha(
+    titulo: 'Sílabas con B',
+    nivel: Nivel.inicio,
+    items: ['ba', 'be', 'bi', 'bo', 'bu'],
+  ),
+  Ficha(
+    titulo: 'Sílabas con T',
+    nivel: Nivel.inicio,
+    items: ['ta', 'te', 'ti', 'to', 'tu'],
+  ),
+  Ficha(
+    titulo: 'Sílabas con D',
+    nivel: Nivel.inicio,
+    items: ['da', 'de', 'di', 'do', 'du'],
+  ),
+  Ficha(
+    titulo: 'Sílabas con N',
+    nivel: Nivel.inicio,
+    items: ['na', 'ne', 'ni', 'no', 'nu'],
+  ),
+  Ficha(
+    titulo: 'Sílabas con L',
+    nivel: Nivel.inicio,
+    items: ['la', 'le', 'li', 'lo', 'lu'],
+  ),
+  Ficha(
+    titulo: 'Sílabas con S',
+    nivel: Nivel.inicio,
+    items: ['sa', 'se', 'si', 'so', 'su'],
+  ),
+
+  // NIVEL MEDIO
+  Ficha(
+    titulo: 'Bisílabas (CVCV)',
+    nivel: Nivel.medio,
+    items: ['mama', 'papa', 'mapa', 'mesa', 'pino', 'puma', 'nido', 'bota', 'dedo', 'luna'],
+  ),
+  Ficha(
+    titulo: 'Bisílabas con L',
+    nivel: Nivel.medio,
+    items: ['lata', 'lelo', 'lima', 'lomo', 'luna', 'pala', 'bola', 'mole', 'tela', 'fila'],
+  ),
+  Ficha(
+    titulo: 'Bisílabas con S',
+    nivel: Nivel.medio,
+    items: ['saco', 'seda', 'silo', 'soma', 'sumo', 'piso', 'rosa', 'mesa', 'paso', 'uso'],
+  ),
+  Ficha(
+    titulo: 'Trisílabas simples',
+    nivel: Nivel.medio,
+    items: ['paloma', 'maleta', 'tomate', 'camino', 'salida', 'botella', 'cometa', 'patata', 'semana', 'pelota'],
+  ),
+  Ficha(
+    titulo: 'Trisílabas con R',
+    nivel: Nivel.medio,
+    items: ['árbol', 'loro', 'pera', 'mariposa', 'barco', 'farola', 'parque', 'corona', 'cartera', 'oreja'],
+  ),
+  Ficha(
+    titulo: 'Palabras con sílabas trabadas (PL, BL)',
+    nivel: Nivel.medio,
+    items: ['plato', 'pluma', 'plaza', 'playa', 'blusa', 'bloque', 'blanco', 'planeta', 'plátano', 'tabla'],
+  ),
+  Ficha(
+    titulo: 'Palabras con sílabas trabadas (FL, CL, GL)',
+    nivel: Nivel.medio,
+    items: ['flor', 'flauta', 'fleco', 'clavo', 'clima', 'claro', 'globo', 'gloria', 'glaciar', 'clown'],
+  ),
+  Ficha(
+    titulo: 'Palabras con sílabas trabadas (TR, DR)',
+    nivel: Nivel.medio,
+    items: ['tren', 'traje', 'trozo', 'drama', 'dragón', 'droga', 'trapo', 'trigo', 'truco', 'piedra'],
+  ),
+  Ficha(
+    titulo: 'Palabras con sílabas trabadas (CR, GR, BR, FR, PR)',
+    nivel: Nivel.medio,
+    items: ['crema', 'granja', 'brazo', 'fresa', 'precio', 'grito', 'brillo', 'fruta', 'primo', 'cromo'],
+  ),
+
+  // NIVEL CONVERSACIÓN
+
+  Ficha(
+    titulo: 'Saludos y despedidas',
     nivel: Nivel.conversacion,
-    items: ['hola', 'gracias', 'sí', 'no', 'agua', 'ayuda'],
+    items: ['hola', 'adiós', 'buenos días', 'buenas tardes', 'buenas noches', 'hasta luego', 'hasta pronto', 'bienvenido'],
+  ),
+  Ficha(
+    titulo: 'Peticiones básicas',
+    nivel: Nivel.conversacion,
+    items: ['agua', 'comida', 'ayuda', 'más', 'no quiero', 'sí quiero', 'por favor', 'gracias', 'para', 'espera'],
+  ),
+  Ficha(
+    titulo: 'Emociones',
+    nivel: Nivel.conversacion,
+    items: ['contento', 'triste', 'enfadado', 'asustado', 'cansado', 'bien', 'mal', 'dolor', 'tranquilo', 'nervioso'],
+  ),
+  Ficha(
+    titulo: 'Frases del día a día',
+    nivel: Nivel.conversacion,
+    items: ['tengo hambre', 'tengo sed', 'tengo frío', 'tengo calor', 'me duele', 'quiero ir', 'no entiendo', 'repite por favor'],
+  ),
+  Ficha(
+    titulo: 'Familia',
+    nivel: Nivel.conversacion,
+    items: ['mamá', 'papá', 'hermano', 'hermana', 'abuelo', 'abuela', 'tío', 'tía', 'primo', 'bebé'],
   ),
 ];
 
-// SERVICIO FIRESTORE
+
+// FIRESTORE
 
 class FichasService {
   static final _doc =
@@ -143,6 +234,10 @@ class FichasService {
     }
     final data = snapshot.data()!;
     final lista = data['lista'] as List<dynamic>;
+    if (lista.isEmpty) {
+      await guardar(fichasDefault);
+      return fichasDefault;
+    }
     return lista
         .map((e) => Ficha.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -173,12 +268,371 @@ class LogopediaApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
       ),
-      home: const PantallaCarga(),
+      home: const PantallaAuth(),
     );
   }
 }
 
-// PANTALLA CARGA INICIAL
+// PANTALLA AUTH — comprueba si hay sesión activa
+
+class PantallaAuth extends StatefulWidget {
+  const PantallaAuth({super.key});
+
+  @override
+  State<PantallaAuth> createState() => _PantallaAuthState();
+}
+
+class _PantallaAuthState extends State<PantallaAuth> {
+  @override
+  void initState() {
+    super.initState();
+    _comprobarSesion();
+  }
+
+  Future<void> _comprobarSesion() async {
+    await FirebaseAuth.instance.authStateChanges().first;
+    final user = FirebaseAuth.instance.currentUser;
+    if (!mounted) return;
+    if (user != null) {
+      _irACarga();
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const PantallaLogin()),
+      );
+    }
+  }
+
+  void _irACarga() {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const PantallaCarga()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      backgroundColor: Color(0xFFF5F7FF),
+      body: Center(child: CircularProgressIndicator()),
+    );
+  }
+}
+
+// PANTALLA LOGIN
+
+class PantallaLogin extends StatefulWidget {
+  const PantallaLogin({super.key});
+
+  @override
+  State<PantallaLogin> createState() => _PantallaLoginState();
+}
+
+class _PantallaLoginState extends State<PantallaLogin> {
+  final _emailCtrl = TextEditingController();
+  final _passCtrl = TextEditingController();
+  bool _recordar = true;
+  bool _verPass = false;
+  bool _cargando = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _emailCtrl.dispose();
+    _passCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _login() async {
+    setState(() { _cargando = true; _error = null; });
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailCtrl.text.trim(),
+        password: _passCtrl.text.trim(),
+      );
+      if (!_recordar) {
+        await FirebaseAuth.instance.setPersistence(Persistence.SESSION);
+      }
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const PantallaCarga()),
+      );
+    } on FirebaseAuthException catch (e) {
+      setState(() {
+        _error = _mensajeError(e.code);
+        _cargando = false;
+      });
+    }
+  }
+
+  // NOTA PARA PRODUCCIÓN: sustituir este diálogo por el envío real de email:
+  // await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+  // Cuando la logopeda tenga un email real, descomentar esa línea y borrar el diálogo.
+  Future<void> _recuperarPass() async {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: const Row(
+          children: [
+            Icon(Icons.lock_reset_rounded, color: Color(0xFF4A7FD4)),
+            SizedBox(width: 10),
+            Text('Recuperar contraseña'),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Los datos de acceso son:',
+              style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+            ),
+            const SizedBox(height: 16),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF5F7FF),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFFE2E8F4)),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('judithlogopeda@gmail.com',
+                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                  SizedBox(height: 8),
+                  Text(' Judith123',
+                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Recuerda cambiar la contraseña por una segura cuando tengas tu email real.',
+              style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+            ),
+          ],
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF4A7FD4),
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              elevation: 0,
+            ),
+            child: const Text('Entendido'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _mensajeError(String code) {
+    switch (code) {
+      case 'user-not-found': return 'No existe ninguna cuenta con ese email.';
+      case 'wrong-password': return 'Contraseña incorrecta.';
+      case 'invalid-email': return 'El formato del email no es válido.';
+      case 'too-many-requests': return 'Demasiados intentos. Espera un momento.';
+      case 'invalid-credential': return 'Email o contraseña incorrectos.';
+      default: return 'Error al iniciar sesión. Inténtalo de nuevo.';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ancho = MediaQuery.of(context).size.width;
+    final esTablet = ancho >= 600;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F7FF),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(esTablet ? 0 : 28),
+          child: Container(
+            width: esTablet ? 460 : double.infinity,
+            padding: EdgeInsets.all(esTablet ? 48 : 32),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF94A3B8).withOpacity(0.12),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Logo / título
+                Center(
+                  child: Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4A7FD4).withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(Icons.record_voice_over_rounded,
+                        color: Color(0xFF4A7FD4), size: 38),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Center(
+                  child: Text(
+                    'Fichas de Logopedia',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Center(
+                  child: Text(
+                    'Inicia sesión para continuar',
+                    style: TextStyle(fontSize: 15, color: Color(0xFF94A3B8)),
+                  ),
+                ),
+                const SizedBox(height: 36),
+
+                // Error
+                if (_error != null) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.red[50],
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.error_outline, color: Colors.red, size: 20),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(_error!,
+                              style: const TextStyle(color: Colors.red, fontSize: 14)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // Email
+                const Text('Email',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    hintText: 'tucorreo@gmail.com',
+                    prefixIcon: const Icon(Icons.email_outlined,
+                        color: Color(0xFF94A3B8)),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 16),
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Contraseña
+                const Text('Contraseña',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _passCtrl,
+                  obscureText: !_verPass,
+                  decoration: InputDecoration(
+                    hintText: '••••••••',
+                    prefixIcon: const Icon(Icons.lock_outline,
+                        color: Color(0xFF94A3B8)),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _verPass ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        color: const Color(0xFF94A3B8),
+                      ),
+                      onPressed: () => setState(() => _verPass = !_verPass),
+                    ),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 16),
+                  ),
+                  onSubmitted: (_) => _login(),
+                ),
+                const SizedBox(height: 16),
+
+                // Recordar sesión + recuperar
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: _recordar,
+                          activeColor: const Color(0xFF4A7FD4),
+                          onChanged: (v) =>
+                              setState(() => _recordar = v ?? true),
+                        ),
+                        const Text('Recordarme',
+                            style: TextStyle(fontSize: 14)),
+                      ],
+                    ),
+                    TextButton(
+                      onPressed: _recuperarPass,
+                      child: const Text('¿Olvidaste la contraseña?',
+                          style: TextStyle(
+                              color: Color(0xFF4A7FD4), fontSize: 14)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+
+                // Botón login
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: ElevatedButton(
+                    onPressed: _cargando ? null : _login,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4A7FD4),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                      elevation: 0,
+                    ),
+                    child: _cargando
+                        ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                          color: Colors.white, strokeWidth: 2.5),
+                    )
+                        : const Text('Entrar',
+                        style: TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.w700)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// PANTALLA CARGA
 
 class PantallaCarga extends StatefulWidget {
   const PantallaCarga({super.key});
@@ -199,9 +653,7 @@ class _PantallaCargaState extends State<PantallaCarga> {
     if (!mounted) return;
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (_) => PantallaNiveles(fichas: fichas),
-      ),
+      MaterialPageRoute(builder: (_) => PantallaNiveles(fichas: fichas)),
     );
   }
 
@@ -214,7 +666,8 @@ class _PantallaCargaState extends State<PantallaCarga> {
   }
 }
 
-// PANTALLA SELECCIÓN DE NIVEL
+
+// PANTALLA NIVELES
 
 class PantallaNiveles extends StatefulWidget {
   final List<Ficha> fichas;
@@ -240,15 +693,10 @@ class _PantallaNivelesState extends State<PantallaNiveles> {
     final resultado = await Navigator.push<List<Ficha>>(
       context,
       MaterialPageRoute(
-        builder: (_) => PantallaFichas(
-          todasFichas: _fichas,
-          nivel: nivel,
-        ),
+        builder: (_) => PantallaFichas(todasFichas: _fichas, nivel: nivel),
       ),
     );
-    if (resultado != null) {
-      setState(() => _fichas = resultado);
-    }
+    if (resultado != null) setState(() => _fichas = resultado);
   }
 
   void _abrirEditar() async {
@@ -260,6 +708,16 @@ class _PantallaNivelesState extends State<PantallaNiveles> {
       setState(() => _fichas = resultado);
       await FichasService.guardar(_fichas);
     }
+  }
+
+  Future<void> _cerrarSesion() async {
+    await FirebaseAuth.instance.signOut();
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const PantallaLogin()),
+          (_) => false,
+    );
   }
 
   @override
@@ -281,30 +739,37 @@ class _PantallaNivelesState extends State<PantallaNiveles> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Fichas de Logopedia',
-                        style: TextStyle(
-                          fontSize: esTablet ? 34 : 26,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF1E293B),
-                        ),
-                      ),
+                      Text('Fichas de Logopedia',
+                          style: TextStyle(
+                            fontSize: esTablet ? 34 : 26,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF1E293B),
+                          )),
                       const SizedBox(height: 4),
-                      Text(
-                        'Elige el nivel para comenzar',
-                        style: TextStyle(
-                          fontSize: esTablet ? 18 : 15,
-                          color: const Color(0xFF94A3B8),
-                        ),
-                      ),
+                      Text('Elige el nivel para comenzar',
+                          style: TextStyle(
+                            fontSize: esTablet ? 18 : 15,
+                            color: const Color(0xFF94A3B8),
+                          )),
                     ],
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.tune_rounded),
-                    tooltip: 'Editar fichas',
-                    iconSize: esTablet ? 30 : 26,
-                    color: const Color(0xFF94A3B8),
-                    onPressed: _abrirEditar,
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.tune_rounded),
+                        tooltip: 'Editar fichas',
+                        iconSize: esTablet ? 30 : 26,
+                        color: const Color(0xFF94A3B8),
+                        onPressed: _abrirEditar,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.logout_rounded),
+                        tooltip: 'Cerrar sesión',
+                        iconSize: esTablet ? 28 : 24,
+                        color: const Color(0xFF94A3B8),
+                        onPressed: _cerrarSesion,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -334,7 +799,7 @@ class _PantallaNivelesState extends State<PantallaNiveles> {
   }
 }
 
-// CARD DE NIVEL
+// CARD NIVEL
 
 class _NivelCard extends StatelessWidget {
   final Nivel nivel;
@@ -386,22 +851,19 @@ class _NivelCard extends StatelessWidget {
                   color: color.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(nivel.icono,
-                    color: color, size: esTablet ? 34 : 28),
+                child: Icon(nivel.icono, color: color, size: esTablet ? 34 : 28),
               ),
               SizedBox(width: esTablet ? 24 : 18),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      nivel.nombre,
-                      style: TextStyle(
-                        fontSize: esTablet ? 24 : 20,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1E293B),
-                      ),
-                    ),
+                    Text(nivel.nombre,
+                        style: TextStyle(
+                          fontSize: esTablet ? 24 : 20,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1E293B),
+                        )),
                     const SizedBox(height: 4),
                     Text(
                       vacio
@@ -426,7 +888,7 @@ class _NivelCard extends StatelessWidget {
   }
 }
 
-// PANTALLA FICHAS (por nivel)
+// PANTALLA FICHAS
 
 class PantallaFichas extends StatefulWidget {
   final List<Ficha> todasFichas;
@@ -451,8 +913,7 @@ class _PantallaFichasState extends State<PantallaFichas> {
   void initState() {
     super.initState();
     _todasFichas = widget.todasFichas;
-    _fichasNivel =
-        _todasFichas.where((f) => f.nivel == widget.nivel).toList();
+    _fichasNivel = _todasFichas.where((f) => f.nivel == widget.nivel).toList();
   }
 
   void _irPagina(int pagina) {
@@ -461,18 +922,12 @@ class _PantallaFichasState extends State<PantallaFichas> {
     });
   }
 
-  // Cuando se reordena desde dentro de la ficha, actualizamos la lista global
   void _onItemsReordenados(List<String> nuevosItems) async {
     final fichaActual = _fichasNivel[_paginaActual];
     fichaActual.items = nuevosItems;
-
-    // Actualizar en la lista global
-    final idxGlobal = _todasFichas.indexWhere((f) =>
-    f.titulo == fichaActual.titulo && f.nivel == fichaActual.nivel);
-    if (idxGlobal != -1) {
-      _todasFichas[idxGlobal].items = nuevosItems;
-    }
-
+    final idxGlobal = _todasFichas.indexWhere(
+            (f) => f.titulo == fichaActual.titulo && f.nivel == fichaActual.nivel);
+    if (idxGlobal != -1) _todasFichas[idxGlobal].items = nuevosItems;
     setState(() {});
     await FichasService.guardar(_todasFichas);
   }
@@ -484,27 +939,24 @@ class _PantallaFichasState extends State<PantallaFichas> {
     final ficha = _fichasNivel[_paginaActual];
     final color = widget.nivel.color;
 
-    return PopScope(
-      onPopInvoked: (_) {},
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF5F7FF),
-        body: SafeArea(
-          child: Column(
-            children: [
-              _buildCabecera(ficha, esTablet, color),
-              const Divider(height: 1, thickness: 1, color: Color(0xFFE2E8F4)),
-              Expanded(
-                child: _ItemsArrastrables(
-                  key: ValueKey('${ficha.titulo}_${ficha.items.length}'),
-                  items: List.from(ficha.items),
-                  esTablet: esTablet,
-                  color: color,
-                  onReorder: _onItemsReordenados,
-                ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F7FF),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildCabecera(ficha, esTablet, color),
+            const Divider(height: 1, thickness: 1, color: Color(0xFFE2E8F4)),
+            Expanded(
+              child: _ItemsArrastrables(
+                key: ValueKey('${ficha.titulo}_${_paginaActual}'),
+                items: List.from(ficha.items),
+                esTablet: esTablet,
+                color: color,
+                onReorder: _onItemsReordenados,
               ),
-              _buildNavegacion(esTablet, color),
-            ],
-          ),
+            ),
+            _buildNavegacion(esTablet, color),
+          ],
         ),
       ),
     );
@@ -521,39 +973,30 @@ class _PantallaFichasState extends State<PantallaFichas> {
             onPressed: () => Navigator.pop(context, _todasFichas),
           ),
           Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
               color: color.withOpacity(0.12),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Text(
-              widget.nivel.nombre,
-              style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: color),
-            ),
+            child: Text(widget.nivel.nombre,
+                style: TextStyle(
+                    fontSize: 13, fontWeight: FontWeight.w600, color: color)),
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              ficha.titulo,
-              style: TextStyle(
-                fontSize: esTablet ? 22 : 18,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF1E293B),
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(ficha.titulo,
+                style: TextStyle(
+                  fontSize: esTablet ? 22 : 18,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF1E293B),
+                ),
+                overflow: TextOverflow.ellipsis),
           ),
-          Text(
-            '${_paginaActual + 1} / ${_fichasNivel.length}',
-            style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFF94A3B8),
-                fontWeight: FontWeight.w500),
-          ),
+          Text('${_paginaActual + 1} / ${_fichasNivel.length}',
+              style: const TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF94A3B8),
+                  fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -610,7 +1053,7 @@ class _PantallaFichasState extends State<PantallaFichas> {
   }
 }
 
-// ÍTEMS ARRASTRABLES CON PAGINACIÓN (12 por página)
+// ÍTEMS ARRASTRABLES CON PAGINACIÓN
 
 class _ItemsArrastrables extends StatefulWidget {
   final List<String> items;
@@ -634,7 +1077,6 @@ class _ItemsArrastrablesState extends State<_ItemsArrastrables> {
   late List<String> _items;
   late PageController _pageController;
   int _paginaItems = 0;
-
   static const int _porPagina = 12;
 
   @override
@@ -652,11 +1094,9 @@ class _ItemsArrastrablesState extends State<_ItemsArrastrables> {
 
   int get _totalPaginas => (_items.length / _porPagina).ceil();
 
-  int _idxGlobal(int pagina, int idxLocal) => pagina * _porPagina + idxLocal;
-
   void _onReorder(int pagina, int oldLocal, int newLocal) {
-    final oldGlobal = _idxGlobal(pagina, oldLocal);
-    final newGlobal = _idxGlobal(pagina, newLocal);
+    final oldGlobal = pagina * _porPagina + oldLocal;
+    final newGlobal = pagina * _porPagina + newLocal;
     setState(() {
       final item = _items.removeAt(oldGlobal);
       _items.insert(newGlobal, item);
@@ -703,19 +1143,49 @@ class _ItemsArrastrablesState extends State<_ItemsArrastrables> {
             padding: const EdgeInsets.only(bottom: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_totalPaginas, (i) {
-                final activo = i == _paginaItems;
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  width: activo ? 20 : 7,
-                  height: 7,
-                  decoration: BoxDecoration(
-                    color: activo ? widget.color : const Color(0xFFCDD9F0),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                );
-              }),
+              children: [
+                // Flecha izquierda
+                IconButton(
+                  onPressed: _paginaItems > 0
+                      ? () {
+                    _pageController.previousPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  }
+                      : null,
+                  icon: Icon(Icons.arrow_back_ios_rounded,
+                      size: 18, color: _paginaItems > 0 ? widget.color : const Color(0xFFCDD9F0)),
+                ),
+                // Puntos indicadores
+                ...List.generate(_totalPaginas, (i) {
+                  final activo = i == _paginaItems;
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: activo ? 20 : 7,
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color: activo ? widget.color : const Color(0xFFCDD9F0),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  );
+                }),
+                // Flecha derecha
+                IconButton(
+                  onPressed: _paginaItems < _totalPaginas - 1
+                      ? () {
+                    _pageController.nextPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  }
+                      : null,
+                  icon: Icon(Icons.arrow_forward_ios_rounded,
+                      size: 18,
+                      color: _paginaItems < _totalPaginas - 1 ? widget.color : const Color(0xFFCDD9F0)),
+                ),
+              ],
             ),
           ),
       ],
@@ -723,7 +1193,8 @@ class _ItemsArrastrablesState extends State<_ItemsArrastrables> {
   }
 }
 
-//ARRASTRABLE
+
+// WRAP ARRASTRABLE
 
 class _WrapArrastrable extends StatefulWidget {
   final List<String> items;
@@ -875,7 +1346,7 @@ class _CardItem extends StatelessWidget {
   }
 }
 
-// BOTÓN DE NAVEGACIÓN
+// BOTÓN NAVEGACIÓN
 
 class _NavBtn extends StatelessWidget {
   final IconData icono;
@@ -903,8 +1374,7 @@ class _NavBtn extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         child: Container(
           padding: EdgeInsets.symmetric(
-              horizontal: esTablet ? 20 : 14,
-              vertical: esTablet ? 14 : 10),
+              horizontal: esTablet ? 20 : 14, vertical: esTablet ? 14 : 10),
           decoration: BoxDecoration(
             color: color.withOpacity(0.10),
             borderRadius: BorderRadius.circular(14),
@@ -913,14 +1383,12 @@ class _NavBtn extends StatelessWidget {
             children: [
               if (icono == Icons.arrow_back_ios_rounded)
                 Icon(icono, size: esTablet ? 20 : 16, color: color),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: esTablet ? 16 : 14,
-                  fontWeight: FontWeight.w600,
-                  color: color,
-                ),
-              ),
+              Text(label,
+                  style: TextStyle(
+                    fontSize: esTablet ? 16 : 14,
+                    fontWeight: FontWeight.w600,
+                    color: color,
+                  )),
               if (icono == Icons.arrow_forward_ios_rounded)
                 Icon(icono, size: esTablet ? 20 : 16, color: color),
             ],
@@ -948,14 +1416,12 @@ class _PantallaEditarState extends State<PantallaEditar> {
   void initState() {
     super.initState();
     _fichas = widget.fichas
-        .map((f) =>
-        Ficha(titulo: f.titulo, items: List.from(f.items), nivel: f.nivel))
+        .map((f) => Ficha(titulo: f.titulo, items: List.from(f.items), nivel: f.nivel))
         .toList();
   }
 
   void _agregarFicha() async {
-    final nueva =
-    await _mostrarDialogo(Ficha(titulo: '', items: [], nivel: Nivel.inicio));
+    final nueva = await _mostrarDialogo(Ficha(titulo: '', items: [], nivel: Nivel.inicio));
     if (nueva != null) setState(() => _fichas.add(nueva));
   }
 
@@ -969,24 +1435,20 @@ class _PantallaEditarState extends State<PantallaEditar> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        shape:
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text('¿Eliminar ficha?'),
-        content: Text(
-            'Se eliminará "${_fichas[index].titulo}" permanentemente.'),
+        content: Text('Se eliminará "${_fichas[index].titulo}" permanentemente.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar',
-                style: TextStyle(color: Color(0xFF94A3B8))),
+            child: const Text('Cancelar', style: TextStyle(color: Color(0xFF94A3B8))),
           ),
           TextButton(
             onPressed: () {
               setState(() => _fichas.removeAt(index));
               Navigator.pop(context);
             },
-            child: const Text('Eliminar',
-                style: TextStyle(color: Colors.red)),
+            child: const Text('Eliminar', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -1040,31 +1502,24 @@ class _PantallaEditarState extends State<PantallaEditar> {
           return Card(
             key: ValueKey('ficha_$i'),
             margin: const EdgeInsets.symmetric(vertical: 6),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             elevation: 0,
             color: Colors.white,
             child: ListTile(
-              contentPadding:
-              const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               leading: const Icon(Icons.drag_handle_rounded,
                   color: Color(0xFFB0BDD6), size: 26),
               title: Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: color.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Text(
-                      ficha.nivel.nombre,
-                      style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: color),
-                    ),
+                    child: Text(ficha.nivel.nombre,
+                        style: TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w600, color: color)),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1087,18 +1542,13 @@ class _PantallaEditarState extends State<PantallaEditar> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.edit_outlined,
-                        color: Color(0xFF4A7FD4)),
+                    icon: const Icon(Icons.edit_outlined, color: Color(0xFF4A7FD4)),
                     onPressed: () => _editarFicha(i),
-                    tooltip: 'Editar',
                   ),
                   IconButton(
                     icon: Icon(Icons.delete_outline_rounded,
-                        color: _fichas.length > 1
-                            ? Colors.red[300]
-                            : const Color(0xFFCDD9F0)),
+                        color: _fichas.length > 1 ? Colors.red[300] : const Color(0xFFCDD9F0)),
                     onPressed: () => _eliminarFicha(i),
-                    tooltip: 'Eliminar',
                   ),
                 ],
               ),
@@ -1111,14 +1561,13 @@ class _PantallaEditarState extends State<PantallaEditar> {
         backgroundColor: const Color(0xFF4A7FD4),
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
-        label: const Text('Nueva ficha',
-            style: TextStyle(fontWeight: FontWeight.w600)),
+        label: const Text('Nueva ficha', style: TextStyle(fontWeight: FontWeight.w600)),
       ),
     );
   }
 }
 
-//CREAR / EDITAR FICHA
+// DIÁLOGO FICHA
 
 class _DialogoFicha extends StatefulWidget {
   final Ficha ficha;
@@ -1156,7 +1605,6 @@ class _DialogoFichaState extends State<_DialogoFicha> {
         .split(RegExp(r'\s+'))
         .where((s) => s.isNotEmpty)
         .toList();
-
     if (titulo.isEmpty) {
       setState(() => _error = 'El título no puede estar vacío.');
       return;
@@ -1165,8 +1613,7 @@ class _DialogoFichaState extends State<_DialogoFicha> {
       setState(() => _error = 'Añade al menos una palabra o sílaba.');
       return;
     }
-    Navigator.pop(
-        context, Ficha(titulo: titulo, items: items, nivel: _nivelSeleccionado));
+    Navigator.pop(context, Ficha(titulo: titulo, items: items, nivel: _nivelSeleccionado));
   }
 
   @override
@@ -1184,21 +1631,16 @@ class _DialogoFichaState extends State<_DialogoFicha> {
             children: [
               if (_error != null) ...[
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: Colors.red[50],
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                      color: Colors.red[50], borderRadius: BorderRadius.circular(10)),
                   child: Text(_error!,
-                      style:
-                      const TextStyle(color: Colors.red, fontSize: 14)),
+                      style: const TextStyle(color: Colors.red, fontSize: 14)),
                 ),
                 const SizedBox(height: 14),
               ],
               const Text('Nivel de dificultad',
-                  style:
-                  TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
               const SizedBox(height: 10),
               Row(
                 children: Nivel.values.map((n) {
@@ -1211,9 +1653,7 @@ class _DialogoFichaState extends State<_DialogoFicha> {
                         margin: const EdgeInsets.only(right: 8),
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
-                          color: sel
-                              ? n.color.withOpacity(0.15)
-                              : Colors.grey[100],
+                          color: sel ? n.color.withOpacity(0.15) : Colors.grey[100],
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: sel ? n.color : Colors.transparent,
@@ -1222,19 +1662,15 @@ class _DialogoFichaState extends State<_DialogoFicha> {
                         ),
                         child: Column(
                           children: [
-                            Icon(n.icono,
-                                color: sel ? n.color : Colors.grey,
-                                size: 22),
+                            Icon(n.icono, color: sel ? n.color : Colors.grey, size: 22),
                             const SizedBox(height: 4),
-                            Text(
-                              n.nombre,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: sel ? n.color : Colors.grey,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
+                            Text(n.nombre,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: sel ? n.color : Colors.grey,
+                                ),
+                                textAlign: TextAlign.center),
                           ],
                         ),
                       ),
@@ -1244,38 +1680,30 @@ class _DialogoFichaState extends State<_DialogoFicha> {
               ),
               const SizedBox(height: 20),
               const Text('Título',
-                  style:
-                  TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
               const SizedBox(height: 8),
               TextField(
                 controller: _tituloCtrl,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
                   hintText: 'Ej: Vocales, Sílabas con M…',
-                  border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12)),
-                  contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 14),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 ),
               ),
               const SizedBox(height: 20),
               const Text('Palabras / sílabas',
-                  style:
-                  TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
               const SizedBox(height: 4),
-              const Text(
-                'Separa cada elemento con un espacio.',
-                style:
-                TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-              ),
+              const Text('Separa cada elemento con un espacio.',
+                  style: TextStyle(fontSize: 13, color: Color(0xFF94A3B8))),
               const SizedBox(height: 8),
               TextField(
                 controller: _itemsCtrl,
                 maxLines: 4,
                 decoration: InputDecoration(
                   hintText: 'ma me mi mo mu pa pe…',
-                  border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   contentPadding: const EdgeInsets.all(14),
                 ),
               ),
@@ -1283,13 +1711,11 @@ class _DialogoFichaState extends State<_DialogoFicha> {
           ),
         ),
       ),
-      actionsPadding:
-      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancelar',
-              style: TextStyle(color: Color(0xFF94A3B8))),
+          child: const Text('Cancelar', style: TextStyle(color: Color(0xFF94A3B8))),
         ),
         ElevatedButton(
           onPressed: _guardar,
@@ -1297,8 +1723,7 @@ class _DialogoFichaState extends State<_DialogoFicha> {
             backgroundColor: const Color(0xFF4A7FD4),
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             elevation: 0,
           ),
           child: const Text('Guardar',
